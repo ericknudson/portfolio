@@ -85,7 +85,9 @@ Leave out sections that don't apply to a project. Don't leave empty headings.
 ## Design and code conventions
 
 - Minimal and typographic: one column, system font stack, generous whitespace, one accent color.
-  Styling uses CSS custom properties defined in `BaseLayout.astro`.
+  Styling uses CSS custom properties defined in `BaseLayout.astro`. The one exception is `--hand`,
+  a custom handwriting webfont (`public/fonts/eric-hand.woff2`, traced from Eric's own handwriting)
+  used via the `.hand` class for the site name and project titles — everything else stays system font.
 - Plain Astro and CSS. Don't add a UI framework, Tailwind or client-side JS unless a feature needs it.
 - Static output only, no SSR adapter.
 - Use semantic HTML, give every image alt text, and keep the site readable at 375px wide and in dark mode.

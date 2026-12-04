@@ -14,7 +14,7 @@ const { title, summary, role, timeframe, stack, metrics, links } = project;
 <BaseLayout title={plainText(title)} description={summary}>
 	<article>
 		<header class="project-header">
-			<h1 set:html={inlineHtml(title)} />
+			<h1 class="hand" set:html={inlineHtml(title)} />
 			<p class="summary">{summary}</p>
 
 			<dl class="meta">

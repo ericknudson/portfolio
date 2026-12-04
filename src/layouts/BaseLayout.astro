@@ -27,6 +27,7 @@ const previewImage = new URL('/eric.jpg', Astro.site);
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="preload" href="/fonts/eric-hand.woff2" as="font" type="font/woff2" crossorigin />
 		<meta name="generator" content={Astro.generator} />
 		<title>{pageTitle}</title>
 		<link rel="canonical" href={pageUrl} />
@@ -44,7 +45,7 @@ const previewImage = new URL('/eric.jpg', Astro.site);
 	<body>
 		{showHeader && (
 			<header class="site-header">
-				<a href="/" class="name">Eric Knudson</a>
+				<a href="/" class="name hand">Eric Knudson</a>
 			</header>
 		)}
 		<main>
@@ -57,6 +58,14 @@ const previewImage = new URL('/eric.jpg', Astro.site);
 </html>
 
 <style is:global>
+	@font-face {
+		font-family: 'Eric Hand';
+		src: url('/fonts/eric-hand.woff2') format('woff2');
+		font-weight: normal;
+		font-style: normal;
+		font-display: swap;
+	}
+
 	:root {
 		--text: #1a1a1a;
 		--muted: #666;
@@ -64,10 +73,16 @@ const previewImage = new URL('/eric.jpg', Astro.site);
 		--rule: #e6e6e3;
 		--accent: #2f5bea;
 		--measure: 40rem;
-		font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+		--font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+		--hand: 'Eric Hand', var(--font-sans);
+		font-family: var(--font-sans);
 		line-height: 1.6;
 		color: var(--text);
 		background: var(--bg);
+		/* 'Eric Hand' ships one weight/style only; without this, a missing bold or
+		   the *…* → <em> italics convention (see src/lib/inline.ts) would render as a
+		   browser-synthesized faux-bold/oblique, which looks broken on handwriting. */
+		font-synthesis: none;
 	}
 
 	@media (prefers-color-scheme: dark) {
@@ -125,8 +140,16 @@ const previewImage = new URL('/eric.jpg', Astro.site);
 
 	.site-header .name {
 		color: var(--text);
-		font-weight: 600;
+		font-size: 1.375rem;
 		text-decoration: none;
+	}
+
+	/* Handwritten accent text: the site name and project titles. Sizes are picked
+	   per use (1.375rem here, 3.25rem for .intro h1, 1.5rem for .text h2) since
+	   'Eric Hand' reads smaller than the system stack at the same font-size. */
+	.hand {
+		font-family: var(--hand);
+		font-weight: normal;
 	}
 
 	.site-footer {
